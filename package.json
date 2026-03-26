@@ -1,0 +1,17 @@
+{
+  "name": "flowon",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "minify": "terser src/flowon.js -o flowon.min.js && csso src/flowon.css -o flowon.min.css",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "csso-cli": "^4.0.2",
+    "terser": "^5.46.1"
+  }
+}
