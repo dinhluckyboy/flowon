@@ -1,0 +1,28 @@
+.flowon-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+.flowon-track {
+  display: flex;
+  /* transition: transform 0.3s ease; */
+}
+
+.flowon-slider {
+  list-style: none;
+  flex: 0 0 auto;
+}
+
+.flowon-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px;
+}
+
+.flowon-btn__prev {
+  left: 50px;
+}
+
+.flowon-btn__next {
+  right: 50px;
+}
