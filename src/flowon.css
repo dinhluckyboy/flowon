@@ -1,6 +1,9 @@
 .flowon-wrapper {
-  position: relative;
   overflow: hidden;
+}
+
+.flowon-content {
+  position: relative;
 }
 .flowon-track {
   display: flex;
@@ -25,4 +28,27 @@
 
 .flowon-btn__next {
   right: 50px;
+}
+
+.flowon-nav {
+  margin-top: 8px;
+}
+
+.flowon-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.flowon-dot {
+  cursor: pointer;
+  width: 12px;
+  height: 12px;
+  background-color: #ccc;
+  border-radius: 50%;
+}
+
+.flowon-dot--active {
+  background-color: #8e8e8e;
 }
