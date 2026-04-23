@@ -14,6 +14,9 @@ function Flowon(selector, option = {}) {
       preBtnCustom: null,
       nextBtnCustom: null,
       slideBy: 1,
+      autoplay: false,
+      autoplayTimeout: 3000, // default 3s
+      autoplayHoverPause: false, // default false
     },
     option
   );
@@ -37,6 +40,22 @@ Flowon.prototype._init = function () {
   if (this._opt.nav) {
     this._createNav(); // create nav
   }
+
+  // autoplay
+  if (this._opt.autoplay) {
+    this._startAutoplay();
+
+    // stop auto play
+    if (this._opt.autoplayHoverPause) {
+      this._container.onmouseenter = () => {
+        this._stopAutoplay();
+        // console.log("pause");
+      };
+      this._container.onmouseleave = () => {
+        this._startAutoplay();
+      };
+    }
+  }
 };
 
 Flowon.prototype._createContent = function () {
@@ -52,6 +71,7 @@ Flowon.prototype._createTrack = function () {
 
   // clone node
   if (this._opt.loop) {
+    this._numberClones = this._opt.numberSliders + this._opt.slideBy;
     this._slidersHead = this._sliders
       .slice(-`${this._opt.numberSliders}`)
       .map((slider) => slider.cloneNode(true)); // head
@@ -136,8 +156,6 @@ Flowon.prototype._handleClickButton = function (step) {
     this._currentIndex = maxIndex;
   }
 
-  // 3 4 5 -- 1 2 3 4 5 --- 1 2  3
-  // 0 1 2 -- 3 4 5 6 7 --- 8 9 10
   // handle loop
   setTimeout(() => {
     // ...
@@ -210,6 +228,19 @@ Flowon.prototype._updateNav = function () {
   this._arrayDots.forEach((dot, index) => {
     dot.classList.toggle("flowon-dot--active", index === pageIndex);
   });
+};
+
+Flowon.prototype._startAutoplay = function () {
+  if (this._autoplayTimer) return;
+
+  this._autoplayTimer = setInterval(() => {
+    this._handleClickButton(this._opt.slideBy);
+  }, this._opt.autoplayTimeout);
+};
+
+Flowon.prototype._stopAutoplay = function () {
+  clearInterval(this._autoplayTimer);
+  this._autoplayTimer = null;
 };
 
 // 5 6 1 2 3 4 5 6 1 2

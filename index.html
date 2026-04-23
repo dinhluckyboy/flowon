@@ -52,7 +52,6 @@
         <li>Slider 3</li>
         <li>Slider 4</li>
         <li>Slider 5</li>
-        <li>Slider 6</li>
       </ul>
       <button id="slider-prev">Prev</button>
       <button id="slider-next">Next</button>
@@ -60,13 +59,16 @@
     <script src="./src/flowon.js"></script>
     <script>
       const sliders = new Flowon("#my-slider", {
-        numberSliders: 3,
+        numberSliders: 1,
         loop: true,
         // controls: false,
         // controlsText: ["lui", "tien"],
         // preBtnCustom: "slider-prev",
         // nextBtnCustom: "slider-next",
-        slideBy: 2,
+        slideBy: 1,
+        // autoplay: true,
+        // autoplayTimeout: 1000, // default 3s
+        // autoplayHoverPause: true,
       });
     </script>
   </body>
