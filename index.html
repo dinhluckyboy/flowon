@@ -4,71 +4,121 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flowon Library</title>
+    <!-- highlight code pre  -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism-tomorrow.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./src/flowon.css" />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      html {
-        font-size: 62.5%;
-      }
-
-      body {
-        font-size: 1.6rem;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-          Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
-          sans-serif;
-      }
-
-      button {
-        border: none;
-      }
-
-      .flowon-slider {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background-color: aliceblue;
-        border: 1px solid #ccc;
-        height: 300px;
-      }
-
-      .flowon-btn {
-        background-color: #ebebeb;
-      }
-    </style>
+    <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
-    <head>
-      <h1>Flowon Library</h1>
-    </head>
+    <!-- header  -->
+    <header>
+      <div class="container">
+        <h1 class="title">
+          <a target="_blank" href="https://github.com/dinhluckyboy/flowon">
+            Flowon Library</a
+          >
+        </h1>
+        <p class="desc">
+          Thư viện nhỏ được code hoàn toàn bằng JS, giúp bạn tạo ra giao diện
+          dạng Slider một cách nhanh chóng và dễ dàng
+        </p>
+      </div>
+    </header>
     <main>
-      <ul id="my-slider">
-        <li>Slider 1</li>
-        <li>Slider 2</li>
-        <li>Slider 3</li>
-        <li>Slider 4</li>
-        <li>Slider 5</li>
-      </ul>
-      <button id="slider-prev">Prev</button>
-      <button id="slider-next">Next</button>
+      <!-- benefit  -->
+      <section class="benefit">
+        <div class="container">
+          <h2 class="title">1. Lợi ích</h2>
+          <p class="desc">
+            Giúp bạn tạo ra giao diện Sliders một cách nhanh chóng, thư viện
+            được code hoàn toàn bằng JS nên rất nhẹ, dễ sử dụng
+          </p>
+        </div>
+      </section>
+
+      <!-- example  -->
+      <section class="example">
+        <div class="container">
+          <h2 class="title">2. Ví dụ trực quan</h2>
+          <p class="desc">
+            Dưới đây là một số giao diện demo Sliders, bạn có thể tự tương tác
+            để trải nghiệm, tôi sẽ chú thích thêm về toàn bộ tính năng ở phần
+            cách sử dụng
+          </p>
+          <p class="title">Basic Sliders</p>
+          <!-- sliders  -->
+          <ul id="my-slider">
+            <li>Slider 1</li>
+            <li>Slider 2</li>
+            <li>Slider 3</li>
+            <li>Slider 4</li>
+            <li>Slider 5</li>
+          </ul>
+          <p class="title">Loop Sliders</p>
+          <!-- loop sliders  -->
+          <ul id="loop-slider">
+            <li>Slider 1</li>
+            <li>Slider 2</li>
+            <li>Slider 3</li>
+            <li>Slider 4</li>
+            <li>Slider 5</li>
+            <li>Slider 6</li>
+          </ul>
+          <p class="title">Autoplay Sliders</p>
+          <!-- autoplay sliders  -->
+          <ul id="autoplay-slider">
+            <li>Slider 1</li>
+            <li>Slider 2</li>
+            <li>Slider 3</li>
+            <li>Slider 4</li>
+            <li>Slider 5</li>
+            <li>Slider 6</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- usage  -->
+      <section class="usage">
+        <div class="container">
+          <h2 class="title">3. Cách sử dụng</h2>
+          <p class="title">Liên kết file từ thư viện</p>
+          <p class="desc">
+            Dán đoạn mã này ở thẻ <code>head</code> để link file css từ thư viện
+          </p>
+        </div>
+      </section>
     </main>
+    <!-- highlight code pre  -->
+    <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.js"></script>
     <script src="./src/flowon.js"></script>
     <script>
       const sliders = new Flowon("#my-slider", {
-        numberSliders: 1,
-        loop: true,
+        // numberSliders: 1,
+        // loop: true,
         // controls: false,
         // controlsText: ["lui", "tien"],
         // preBtnCustom: "slider-prev",
         // nextBtnCustom: "slider-next",
-        slideBy: 1,
+        // slideBy: 1,
         // autoplay: true,
         // autoplayTimeout: 1000, // default 3s
         // autoplayHoverPause: true,
+      });
+      const loopSliders = new Flowon("#loop-slider", {
+        numberSliders: 2,
+        loop: true,
+        slideBy: 2,
+      });
+
+      const autoplaySliders = new Flowon("#autoplay-slider", {
+        numberSliders: 3,
+        loop: true,
+        slideBy: 1,
+        autoplay: true,
+        autoplayHoverPause: true,
       });
     </script>
   </body>
