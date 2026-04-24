@@ -74,3 +74,35 @@ code {
   padding: 1px 2px;
   border-radius: 2px;
 }
+
+pre {
+  border-radius: 4px;
+}
+
+code[class*="language-"],
+pre[class*="language-"] {
+  word-break: normal;
+  white-space: break-spaces;
+}
+
+ul {
+  list-style: inside;
+}
+
+ul.desc li {
+  margin-top: 6px;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: rgba(46, 46, 46, 0.7);
+}
+
+footer a {
+  color: rgba(46, 46, 46);
+  font-style: normal;
+  text-decoration: underline;
+}

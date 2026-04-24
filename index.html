@@ -88,24 +88,124 @@
           <p class="desc">
             Dán đoạn mã này ở thẻ <code>head</code> để link file css từ thư viện
           </p>
+          <pre><code class="language-html">&#x3C;link rel=&#x22;stylesheet&#x22; href=&#x22;https://cdn.jsdelivr.net/gh/dinhluckyboy/flowon@flowon.vesion.1.0.0/flowon.min.css&#x22;&#x3E;</code></pre>
+          <p class="desc">
+            Dán đoạn mã này để link file js vào trước thẻ đóng
+            <code>body</code> của file HTML
+          </p>
+          <pre><code class="language-html">&#x3C;script src=&#x22;https://cdn.jsdelivr.net/gh/dinhluckyboy/flowon@flowon.vesion.1.0.0/flowon.min.js&#x22;&#x3E;&#x3C;/script&#x3E;</code></pre>
+          <p class="title">Khởi tạo Sliders</p>
+          <p class="desc">Đây là cấu trúc HTML cơ bản để khởi tạo Sliders</p>
+          <pre><code class="language-html">&#x3C;!-- sliders  --&#x3E;
+          &#x3C;ul id=&#x22;my-slider&#x22;&#x3E;
+            &#x3C;li&#x3E;Slider 1&#x3C;/li&#x3E;
+            &#x3C;li&#x3E;Slider 2&#x3C;/li&#x3E;
+            &#x3C;li&#x3E;Slider 3&#x3C;/li&#x3E;
+            &#x3C;li&#x3E;Slider 4&#x3C;/li&#x3E;
+            &#x3C;li&#x3E;Slider 5&#x3C;/li&#x3E;
+          &#x3C;/ul&#x3E;</code></pre>
+          <p class="desc">Đây là cấu trúc JS cơ bản để khởi tạo Sliders</p>
+          <pre><code class="language-js">const sliders = new Flowon(selector, option);</code></pre>
+          <pre><code class="language-js"> const sliders = new Flowon(&#x22;#my-slider&#x22;, {
+        // numberSliders: 1, (default: 1)
+        // loop: true, (default: false)
+        // speed: 300, (default: 0.3s)
+        // nav: true,  (default: true)
+        // controls: false, (default: true)
+        // controlsText: [&#x22;lui&#x22;, &#x22;tien&#x22;], ( default: [&#x22;&#x3C;&#x22;, &#x22;&#x3E;&#x22;] )
+        // preBtnCustom: &#x22;slider-prev&#x22;, (default: null)
+        // nextBtnCustom: &#x22;slider-next&#x22;, (default: null)
+        // slideBy: 1, (default: 1)
+        // autoplay: true, (default: false)
+        // autoplayTimeout: 1000, (default: 3s)
+        // autoplayHoverPause: true, (default: false)
+      });</code></pre>
+          <p class="desc">
+            Ở đây ta bắt buộc phải truyền <code>slector</code> là
+            <code>id</code> chứa Sliders
+          </p>
+          <p class="desc">
+            Còn <code>option</code> ta có thể không truyền, để theo mặc định của
+            thư viện
+          </p>
+          <p class="title">
+            Chú thích về các thuộc tính khởi tạo <code>option</code>
+          </p>
+          <ul class="desc">
+            <li>
+              <code>numberSliders</code> là số lượng hiện thị của sliders trên
+              giao diện
+            </li>
+            <li>
+              <code>loop</code> sẽ quyết định giao diện có hoặc không lặp lại
+              khi tiến, lùi
+            </li>
+            <li>
+              <code>speed</code> quyết định tốc độ animation khi di chuyển
+              sliders
+            </li>
+            <li><code>nav</code> ẩn hoặc hiện navigation ở dưới sliders</li>
+            <li>
+              <code>controls</code> ẩn hiện nút điều hướng <code>&#x3C;</code>
+              <code>&#x3E;</code>
+            </li>
+            <li>
+              <code>controlsText</code> tuỳ chỉnh style cho nút điều hướng
+            </li>
+            <li>
+              Khi <code>preBtnButton</code> <code>nextBtnButton</code> có giá
+              trị (nhận giá trị là <code>id</code>), thì nó sẽ thay thế giá trị
+              nút điều hướng của <code>controls</code>
+            </li>
+            <li>
+              <code>slideBy</code> sẽ di chuyển bao nhiêu slider khi sliders di
+              chuyển
+            </li>
+            <li>
+              <code>autoplay</code> sliders có tự động di chuyển hay không
+            </li>
+            <li>
+              <code>autoplayTimeout</code> thời gian chờ khi sliders tự di
+              chuyển
+            </li>
+            <li>
+              Khi bật <code>autoplayHoverPause</code> di chuột vào Sliders sẽ
+              tắt <code>autoplay</code> và sẽ bật lại <code>autoplay</code> khi
+              bạn di chuột ra nơi khác
+            </li>
+          </ul>
         </div>
       </section>
     </main>
+    <!-- footer  -->
+    <footer>
+      <div class="container">
+        <p class="desc">
+          Đây là một dự án nhỏ được code hoàn toàn bằng Javascript, tham khảo
+          source dự án tại
+          <a target="_blank" href="https://github.com/dinhluckyboy/flowon"
+            >Github</a
+          >
+        </p>
+      </div>
+    </footer>
     <!-- highlight code pre  -->
     <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.js"></script>
     <script src="./src/flowon.js"></script>
     <script>
       const sliders = new Flowon("#my-slider", {
-        // numberSliders: 1,
-        // loop: true,
-        // controls: false,
-        // controlsText: ["lui", "tien"],
-        // preBtnCustom: "slider-prev",
-        // nextBtnCustom: "slider-next",
-        // slideBy: 1,
-        // autoplay: true,
-        // autoplayTimeout: 1000, // default 3s
-        // autoplayHoverPause: true,
+        // numberSliders: 1, (default: 1)
+        // loop: true, (default: false)
+        // speed: 300, (default: 0.3s)
+        // nav: true,  (default: true)
+        // controls: false, (default: true)
+        // controlsText: ["lui", "tien"], ( default: ["<", ">"] )
+        // preBtnCustom: "slider-prev", (default: null)
+        // nextBtnCustom: "slider-next", (default: null)
+        // slideBy: 1, (default: 1)
+        // autoplay: true, (default: false)
+        // autoplayTimeout: 1000, (default: 1)
+        // autoplayHoverPause: true, (default: 1)
       });
       const loopSliders = new Flowon("#loop-slider", {
         numberSliders: 2,
